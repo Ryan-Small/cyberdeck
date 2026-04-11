@@ -1,0 +1,13 @@
+{
+  "name": "cyberdeck",
+  "owner": {
+    "name": "Ryan Small"
+  },
+  "plugins": [
+    {
+      "name": "todo",
+      "source": "./plugins/todo",
+      "description": "Personal task management from any Claude Code session"
+    }
+  ]
+}
