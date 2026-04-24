@@ -6,7 +6,8 @@ A collection of Claude Code plugins for personal productivity.
 
 | Plugin | Description | Install |
 |--------|-------------|---------|
-| [todo](plugins/todo/) | Task management from any session | `claude plugin install ./plugins/todo` |
+| [productivity](plugins/productivity/) | Task management and daily tools | `claude plugin install ./plugins/productivity` |
+| [advisors](plugins/advisors/) | Ideation, strategy, and curriculum design | `claude plugin install ./plugins/advisors` |
 
 ## Structure
 

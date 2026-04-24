@@ -5,9 +5,14 @@
   },
   "plugins": [
     {
-      "name": "todo",
-      "source": "./plugins/todo",
-      "description": "Personal task management from any Claude Code session"
+      "name": "productivity",
+      "source": "./plugins/productivity",
+      "description": "Personal productivity tools — task management and more"
+    },
+    {
+      "name": "advisors",
+      "source": "./plugins/advisors",
+      "description": "Structured thinking partners — ideation, strategy, curriculum design"
     }
   ]
 }

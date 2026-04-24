@@ -1,6 +1,12 @@
-# Todo Plugin
+# Productivity Plugin
 
-Personal task management from any Claude Code session. Tasks are stored in a single markdown file with inline metadata tags.
+Personal productivity tools for any Claude Code session.
+
+## Skills
+
+### Todo
+
+Task management via a single markdown file with inline metadata tags.
 
 ## Setup
 
@@ -14,28 +20,28 @@ export CYBERDECK_TASKS="$HOME/workspace/obsidian/vaults/Meridian/tasks.md"
 
 ```bash
 # During development
-claude --plugin-dir ./plugins/todo
+claude --plugin-dir ./plugins/productivity
 
 # For persistent use
-claude plugin install ./plugins/todo --scope user
+claude plugin install ./plugins/productivity --scope user
 ```
 
 ## Usage
 
 ```
-/todo:todo add Fix auth bug @project(keystone) @priority(high) @due(2026-04-15)
-/todo:todo complete auth bug
-/todo:todo complete 3
-/todo:todo reopen auth bug
-/todo:todo reopen 3
-/todo:todo update auth bug @priority(medium)
-/todo:todo update 3 --desc "Fix auth bug in login flow"
-/todo:todo remove old task
-/todo:todo remove old task @reason(no longer relevant)
-/todo:todo list
-/todo:todo list @project(keystone) @priority(high)
-/todo:todo list overdue
-/todo:todo list completed
+/productivity:todo add Fix auth bug @project(keystone) @priority(high) @due(2026-04-15)
+/productivity:todo complete auth bug
+/productivity:todo complete 3
+/productivity:todo reopen auth bug
+/productivity:todo reopen 3
+/productivity:todo update auth bug @priority(medium)
+/productivity:todo update 3 --desc "Fix auth bug in login flow"
+/productivity:todo remove old task
+/productivity:todo remove old task @reason(no longer relevant)
+/productivity:todo list
+/productivity:todo list @project(keystone) @priority(high)
+/productivity:todo list overdue
+/productivity:todo list completed
 ```
 
 ## Task Format
@@ -48,7 +54,7 @@ Tasks are stored as markdown checkboxes with inline `@tag(value)` metadata:
 
 ### Task IDs
 
-Every task is auto-assigned a unique `@id(N)` on creation, placed at the end of the task line. IDs are permanent and can be used to reference tasks in any command — either as `@id(3)` or just `3` (e.g., `/todo:todo complete 3`).
+Every task is auto-assigned a unique `@id(N)` on creation, placed at the end of the task line. IDs are permanent and can be used to reference tasks in any command — either as `@id(3)` or just `3` (e.g., `/productivity:todo complete 3`).
 
 ### Metadata Tags
 

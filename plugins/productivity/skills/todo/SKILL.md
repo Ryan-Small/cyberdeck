@@ -1,6 +1,6 @@
 ---
 name: todo
-description: Manage personal tasks — add, update, complete, reopen, remove, and report. Tasks are stored in a central markdown file accessible from any session.
+description: Use this skill whenever the user wants to create a todo, add a task, track work, capture a reminder, or manage their task list. Supports add, complete, reopen, update, remove, and list. Tasks are stored in a central markdown file accessible from any session.
 argument-hint: "[add|complete|reopen|update|remove|list] [task description or filter]"
 ---
 
@@ -16,7 +16,7 @@ Before any operation, verify `$CYBERDECK_TASKS` is set:
    "Set $CYBERDECK_TASKS to your tasks file path: `export CYBERDECK_TASKS=$HOME/tasks.md`"
 2. If the file doesn't exist and the operation is `add`, create it (see File Creation below).
 3. If the file doesn't exist and the operation is anything else, tell the user:
-   "No tasks file found at $CYBERDECK_TASKS. Use `/todo:todo add` to create your first task."
+   "No tasks file found at $CYBERDECK_TASKS. Use `/productivity:todo add` to create your first task."
 
 ## Parse Arguments
 
@@ -59,7 +59,7 @@ Every task gets an auto-generated `@id(N)` tag (integer, monotonically increasin
 - On `add`: scan all tasks across all sections (Active, Completed, Removed) for existing `@id()` values. Assign the next integer after the highest found. If no IDs exist, start at 1.
 - The `@id()` tag is placed at the **end** of the task line, after all other tags: `- [ ] Description text @priority(medium) @created(2026-04-10) @id(3)`
 - IDs are permanent — they do not change when tasks are completed, removed, or reopened.
-- Users can reference tasks by ID in any operation: `/todo:todo complete 3` or `/todo:todo complete @id(3)`
+- Users can reference tasks by ID in any operation: `/productivity:todo complete 3` or `/productivity:todo complete @id(3)`
 
 ## Operations
 
@@ -152,7 +152,7 @@ Display tasks with optional filters. Filters can be combined.
    - `completed` → show tasks from `## Completed` section
    - `removed` → show tasks from `## Removed` section
    - `all` → show all sections (Active, Completed, Removed)
-3. When multiple filters are present, apply all of them (logical AND). For example, `/todo:todo list @project(keystone) @priority(high)` shows only high-priority keystone tasks.
+3. When multiple filters are present, apply all of them (logical AND). For example, `/productivity:todo list @project(keystone) @priority(high)` shows only high-priority keystone tasks.
 4. Preserve file order (the order tasks appear in the markdown) unless a sort is specified (e.g., `@due` filter sorts by earliest due date).
 5. Format output as a bullet list. Each line starts with `•` followed by the task ID in dim gray, a `—`, then the task description and metadata:
 
